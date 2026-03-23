@@ -16,17 +16,7 @@ export default function QuickBookingForm() {
     e.preventDefault();
     setStatus("loading");
     
-    // Submit to DB
-    try {
-      await fetch("/api/book", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
-      });
-    } catch(err) {
-      console.error(err);
-      // Fails silently for user, WhatsApp is primary goal
-    }
+    // Removed backend submission - redirecting directly to WhatsApp
 
     setStatus("success");
 
